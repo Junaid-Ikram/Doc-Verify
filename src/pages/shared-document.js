@@ -64,10 +64,14 @@ export default function SharedDocument() {
 
   // Load document when token is available
   useEffect(() => {
+    if (!router.isReady) return;
+
     if (token) {
       verifyDocumentWithToken(token);
+    } else {
+      setIsLoading(false);
     }
-  }, [token]);
+  }, [router.isReady, token]);
 
   return (
     <div className="max-w-2xl mx-auto">
